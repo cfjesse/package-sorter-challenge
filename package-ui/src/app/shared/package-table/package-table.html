@@ -1,0 +1,29 @@
+<p-table [value]="packages()">
+  <ng-template pTemplate="header">
+    <tr>
+      <th>sorting ({{sortType()}})</th>
+      <th>Width (cm)</th>
+      <th>Height (cm)</th>
+      <th>Length (cm)</th>
+      <th>Mass (kg)</th>
+      <th>Destination</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-package>
+    <tr>
+      @if(package.type && sortType() === 'api'){
+      <td><p-tag [value]="package.type" [severity]="getSeverity(package.type)" /></td>
+      } @else if (sortType() === 'ui'){
+      @let sorting = calculateSeverity(package);
+      <td><p-tag [value]="sorting.value" [severity]="sorting.severity" /></td>
+      } @else {
+      <td>N/A</td>
+      }
+      <td>{{ package.width }} cm</td>
+      <td>{{ package.height }} cm</td>
+      <td>{{ package.length }} cm</td>
+      <td>{{ package.mass }} kg</td>
+      <td>{{ package.destination }}</td>
+    </tr>
+  </ng-template>
+</p-table>

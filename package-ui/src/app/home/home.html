@@ -1,0 +1,32 @@
+<div class="card">
+  <div class="card flex justify-center">
+    <h3>Select the server</h3>
+    <p-selectbutton [disabled]="tabIndex === 2" [options]="stateOptions" [(ngModel)]="server"
+      (onChange)="onServerChange($event)" optionLabel="label" optionValue="value" aria-labelledby="basic" />
+    @if(tabIndex === 2){
+    <p> Only Node.js socket is available for Real Time tab</p>
+    }
+  </div>
+  <hr />
+  <div class="button-container">
+    <p-button (onClick)="setTabIndex(0)" rounded="true" [outlined]="tabIndex !== 0" label="Front End Sorting" />
+    <p-button (onClick)="setTabIndex(1)" rounded="true" [outlined]="tabIndex !== 1" label="Back End Sorting" />
+    <p-button (onClick)="setTabIndex(2)" rounded="true" [outlined]="tabIndex !== 2" label="Real Time" />
+  </div>
+  <p-tabs [(value)]="tabIndex">
+    <p-tabpanels>
+      <p-tabpanel [value]="0">
+        <app-package-table [packages]="packages()" sortType="ui" />
+      </p-tabpanel>
+      <p-tabpanel [value]="1">
+        <div class="button-container">
+          <p-button (onClick)="sortPackages()" label="Make API Call to Sort the Packages" />
+        </div>
+        <app-package-table [packages]="packages()" sortType="api" />
+      </p-tabpanel>
+      <p-tabpanel [value]="2">
+        <app-package-table [packages]="packages()" sortType="ui" />
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+</div>

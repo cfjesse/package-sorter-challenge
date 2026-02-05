@@ -1,0 +1,11 @@
+.card {
+  max-width: calc(100vw - 2rem);
+  margin: 0 auto;
+}
+
+.button-container {
+  display: flex;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
